@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sri Ram Plastics — Manufacturing household and industrial plastic products in Avaniapuram since 1976." />
+  <title>Sri Ram Plastics | Since 1976</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Sri Ram Plastics" class="nav__logo-img" />
+        <span class="nav__logo-text">Sri Ram Plastics</span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#home" class="nav__link active">Home</a>
+        <a href="#products" class="nav__link">Products</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#reviews" class="nav__link">Reviews</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+      <a href="tel:+919842152621" class="nav__cta">Call Now</a>
+      <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      {% if factory_images %}
+      <img src="{{ factory_images[0] }}" alt="Sri Ram Plastics factory" class="hero__bg-img" />
+      {% endif %}
+      <div class="hero__overlay"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal">Avaniapuram · Est. 1976</p>
+      <h1 class="hero__title reveal">
+        <span>Quality</span>
+        <span>Plastics</span>
+        <span>Since 1976</span>
+      </h1>
+      <p class="hero__subtitle reveal">
+        Household &amp; industrial-grade plastic products trusted across India for nearly five decades.
+      </p>
+      <div class="hero__actions reveal">
+        <a href="#products" class="btn btn--primary">Explore Products</a>
+        <a href="#about" class="btn btn--ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero__stats reveal">
+      <div class="stat">
+        <span class="stat__num" data-count="48">0</span><span class="stat__plus">+</span>
+        <span class="stat__label">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-count="3">0</span>
+        <span class="stat__label">Product Lines</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-count="100">0</span><span class="stat__plus">%</span>
+        <span class="stat__label">Made in India</span>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Household Plastics</span><span>·</span>
+      <span>Industrial Grade</span><span>·</span>
+      <span>Affordable Quality</span><span>·</span>
+      <span>Avaniapuram</span><span>·</span>
+      <span>Since 1976</span><span>·</span>
+      <span>Household Plastics</span><span>·</span>
+      <span>Industrial Grade</span><span>·</span>
+      <span>Affordable Quality</span><span>·</span>
+      <span>Avaniapuram</span><span>·</span>
+      <span>Since 1976</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="products" id="products">
+    <div class="section-header">
+      <p class="section-eyebrow reveal">Our Collection</p>
+      <h2 class="section-title reveal">Product Gallery</h2>
+      <p class="section-desc reveal">Browse our range and place orders delivered across India.</p>
+    </div>
+    <div class="products__grid">
+      {% for product in products %}
+      <article class="product-card reveal" data-product-id="{{ product.id }}">
+        <div class="product-card__media">
+          <div class="product-card__slider" data-images='{{ product.images | tojson }}'>
+            {% for img in product.images %}
+            <img src="{{ img }}" alt="{{ product.name }}" class="product-card__img {% if loop.first %}active{% endif %}" loading="lazy" />
+            {% endfor %}
+          </div>
+          {% if product.images | length > 1 %}
+          <div class="product-card__dots">
+            {% for img in product.images %}
+            <button class="product-card__dot {% if loop.first %}active{% endif %}" aria-label="View image {{ loop.index }}"></button>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <span class="product-card__badge">{{ product.category }}</span>
+        </div>
+        <div class="product-card__body">
+          <h3 class="product-card__name">{{ product.name }}</h3>
+          <p class="product-card__desc">{{ product.description }}</p>
+          <button class="btn btn--primary btn--full order-btn"
+            data-product="{{ product.name }}"
+            data-product-id="{{ product.id }}">
+            Place Order
+          </button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="about__grid">
+      <div class="about__visual reveal">
+        {% if factory_images | length > 1 %}
+        <div class="about__img-stack">
+          <img src="{{ factory_images[1] }}" alt="Manufacturing facility" class="about__img about__img--main" loading="lazy" />
+          {% if factory_images | length > 2 %}
+          <img src="{{ factory_images[2] }}" alt="Production line" class="about__img about__img--secondary" loading="lazy" />
+          {% endif %}
+        </div>
+        {% elif factory_images %}
+        <img src="{{ factory_images[0] }}" alt="Sri Ram Plastics" class="about__img about__img--solo" loading="lazy" />
+        {% endif %}
+        <div class="about__year-badge">1976</div>
+      </div>
+      <div class="about__content">
+        <p class="section-eyebrow reveal">Company Profile</p>
+        <h2 class="section-title reveal">Plastic Manufacturing<br />Since 1976</h2>
+        <p class="about__text reveal">
+          Established in 1976, our company in Avaniapuram has been a trusted name in the plastics industry for nearly five decades. We specialize in producing a wide range of household and industrial-grade plastic products, designed to meet everyday needs as well as large-scale commercial requirements.
+        </p>
+
+        <h3 class="about__subheading reveal">Why Customers Trust Us</h3>
+        <ul class="about__list reveal">
+          <li><span>48+</span> years of experience in plastic manufacturing</li>
+          <li><span>✓</span> Reliable quality backed by long-standing expertise</li>
+          <li><span>₹</span> Affordable pricing for families and businesses</li>
+          <li><span>⚡</span> Consistent supply and strong production capability</li>
+          <li><span>📍</span> Located in Avaniapuram, serving local and regional markets</li>
+        </ul>
+
+        <div class="about__commitment reveal">
+          <h3>Our Commitment</h3>
+          <p>
+            We focus on delivering high-quality, long-lasting, and cost-effective plastic products that support both household convenience and industrial efficiency. With decades of craftsmanship and innovation, we continue to evolve while staying true to our values of quality and affordability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <div class="section-header">
+      <p class="section-eyebrow reveal">Testimonials</p>
+      <h2 class="section-title reveal">What Customers Say</h2>
+    </div>
+    <div class="reviews__grid" id="reviewsGrid">
+      <p class="reviews__empty" id="reviewsEmpty">No reviews yet. Be the first to share your experience!</p>
+    </div>
+    <div class="reviews__form-wrap reveal">
+      <h3>Share Your Experience</h3>
+      <form class="review-form" id="reviewForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reviewName">Your Name</label>
+            <input type="text" id="reviewName" name="customerName" required placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="star-rating" id="starRating">
+              <button type="button" class="star" data-value="1" aria-label="1 star">★</button>
+              <button type="button" class="star" data-value="2" aria-label="2 stars">★</button>
+              <button type="button" class="star" data-value="3" aria-label="3 stars">★</button>
+              <button type="button" class="star" data-value="4" aria-label="4 stars">★</button>
+              <button type="button" class="star" data-value="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" id="reviewRating" name="rating" value="5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reviewComment">Your Review</label>
+          <textarea id="reviewComment" name="comment" required rows="3" placeholder="Tell us about your experience..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Submit Review</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact__grid">
+      <div class="contact__info reveal">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="contact__desc">Reach out for bulk orders, product inquiries, or partnerships across India.</p>
+        <div class="contact__cards">
+          <a href="mailto:sriramplastics1976@gmail.com" class="contact__card">
+            <span class="contact__icon">✉</span>
+            <div>
+              <strong>Email</strong>
+              <span>sriramplastics1976@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:+919842152621" class="contact__card">
+            <span class="contact__icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <span>+91 98421 52621</span>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/sri_ram_plastics1976" target="_blank" rel="noopener noreferrer" class="contact__card">
+            <span class="contact__icon">📷</span>
+            <div>
+              <strong>Instagram</strong>
+              <span>@sri_ram_plastics1976</span>
+            </div>
+          </a>
+          <div class="contact__card contact__card--static">
+            <span class="contact__icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <span>Avaniapuram, Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="contact__form reveal" id="contactForm">
+        <div class="form-group">
+          <label for="contactName">Name</label>
+          <input type="text" id="contactName" name="name" required placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" required placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" required rows="4" placeholder="How can we help you?"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Sri Ram Plastics" class="footer__logo-img" />
+        <p>Sri Ram Plastics<br /><small>Manufacturing excellence since 1976</small></p>
+      </div>
+      <div class="footer__links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/sri_ram_plastics1976" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+        <a href="mailto:sriramplastics1976@gmail.com" aria-label="Email">Email</a>
+        <a href="tel:+919842152621" aria-label="Phone">Call</a>
+      </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 Sri Ram Plastics. All rights reserved.</p>
+  </footer>
+
+  <!-- Order Modal -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog" role="dialog" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
+      <h2 class="modal__title" id="modalTitle">Place Your Order</h2>
+      <p class="modal__product" id="modalProduct"></p>
+      <form class="order-form" id="orderForm">
+        <input type="hidden" id="orderProductName" name="productName" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="orderName">Full Name *</label>
+            <input type="text" id="orderName" name="customerName" required />
+          </div>
+          <div class="form-group">
+            <label for="orderPhone">Phone *</label>
+            <input type="tel" id="orderPhone" name="phone" required placeholder="+91 98765 43210" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="orderEmail">Email</label>
+          <input type="email" id="orderEmail" name="email" placeholder="optional" />
+        </div>
+        <div class="form-group">
+          <label for="orderAddress">Delivery Address *</label>
+          <textarea id="orderAddress" name="address" required rows="2"></textarea>
+        </div>
+        <div class="form-row form-row--3">
+          <div class="form-group">
+            <label for="orderCity">City *</label>
+            <input type="text" id="orderCity" name="city" required />
+          </div>
+          <div class="form-group">
+            <label for="orderState">State *</label>
+            <select id="orderState" name="state" required>
+              <option value="">Select state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+              <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option>
+              <option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option>
+              <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+              <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+              <option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+              <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+              <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+              <option>West Bengal</option><option>Delhi</option><option>Jammu and Kashmir</option>
+              <option>Ladakh</option><option>Puducherry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderPincode">Pincode *</label>
+            <input type="text" id="orderPincode" name="pincode" required maxlength="6" pattern="[0-9]{6}" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="orderQuantity">Quantity *</label>
+            <input type="number" id="orderQuantity" name="quantity" required min="1" value="1" />
+          </div>
+          <div class="form-group">
+            <label for="orderNotes">Notes</label>
+            <input type="text" id="orderNotes" name="notes" placeholder="Size, color, bulk details..." />
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" id="orderSubmit">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Actions -->
+  <div class="fab-group">
+    <a href="tel:+919842152621" class="fab fab--call" aria-label="Call us">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.01l-2.2 2.22z"/></svg>
+    </a>
+    <a href="https://wa.me/919842152621" target="_blank" rel="noopener noreferrer" class="fab fab--whatsapp" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
